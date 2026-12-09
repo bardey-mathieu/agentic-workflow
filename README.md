@@ -35,7 +35,7 @@ l'agent de le contourner, et le merge se fait dans GitHub, par moi.
 - [`playwright.config.ts`](playwright.config.ts) : les trois profils de test et le serveur de build.
 - [`.githooks/pre-push`](.githooks/pre-push) : le garde-fou local de la branche de production.
 
-Copie régénérée depuis le dépôt du site : elle peut avoir quelques jours de retard sur lui.
+Copie régénérée automatiquement depuis le dépôt du site, après chaque merge qui touche l'un de ces fichiers.
 
 ## English
 
