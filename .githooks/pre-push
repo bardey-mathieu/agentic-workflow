@@ -1,0 +1,29 @@
+#!/bin/sh
+# Garde-fou local : pas de protection de branche sur GitHub (dépôt privé, compte gratuit).
+# Refuse tout push qui crée, met à jour ou supprime `main`, et tout push forcé (non fast-forward).
+# Le merge se fait dans l'interface GitHub : c'est le seul chemin vers la production.
+# Activé par `git config core.hooksPath .githooks` (fait par `npm install`, script "prepare").
+
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "pre-push : push vers main refusé ($local_ref -> $remote_ref). Ouvre une PR, Mathieu merge." >&2
+    status=1
+    continue
+  fi
+
+  # Suppression d'une branche distante, ou création : rien à comparer.
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac
+  case "$remote_sha" in *[!0]*) ;; *) continue ;; esac
+
+  # Push forcé : l'ancien sommet distant doit être un ancêtre du nouveau.
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push : push forcé refusé sur $remote_ref (l'historique distant serait réécrit)." >&2
+    status=1
+  fi
+done
+
+exit $status

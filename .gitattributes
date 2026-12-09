@@ -1,0 +1,3 @@
+# Copié en .gitattributes dans le dépôt public : le hook garde ses fins de ligne Unix
+* text=auto
+.githooks/* text eol=lf
