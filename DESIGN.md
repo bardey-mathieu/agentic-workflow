@@ -29,6 +29,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.02em"
+  kinetic:
+    fontFamily: "Overpass, Instrument Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 1.2rem + 1.1vw, 2rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "Overpass, Instrument Sans, system-ui, sans-serif"
     fontSize: "1.25rem"
@@ -259,8 +265,9 @@ emploie ; le mono n'existe qu'en graisse 400.
 
 ### Hierarchy
 - **Display** (800, clamp(2.5rem → 4.5rem), 1,05, −0,02em) : nom dans le H1 du premier écran, et nulle part ailleurs.
-- **Headline** (700, clamp(1.75rem → 2.5rem), 1,15, −0,02em) : titre de section, une affirmation, pas une étiquette ;
-  sert aussi à la phrase d'accroche du premier écran.
+- **Headline** (700, clamp(1.75rem → 2.5rem), 1,15, −0,02em) : titre de section, une affirmation, pas une étiquette.
+- **Kinetic** (700, clamp(1.5rem → 2rem), 1,15, −0,02em) : titre cinétique du premier écran, un cran sous headline : à
+  côté du nom en display, il ne lui dispute pas le regard (le nom reste la seule grande masse).
 - **Title** (700, 1.25rem, 1,25) : nom de produit, de couche, de poste ; rôle sous le nom en mobile.
 - **UI** (600, 1rem, 1,25) : libellé des CTA, ancres de navigation, contrôles du hero.
 - **Body** (400, 1.0625rem, 1,6) : texte courant, 65 à 75 caractères de large au plus (`--measure` : 32em ; en `ch`,
@@ -281,7 +288,8 @@ Graisses en tokens : `--weight-regular` 400, `--weight-semibold` 600, `--weight-
 jamais en `px`, pour respecter le réglage de taille de texte du navigateur ; les traits, rayons et dessins du plan
 restent en `px`. Seule exception : dans la scène en volume du hero, les libellés des domaines au loin, que la
 perspective réduit et que la brume pâlit (c'est la profondeur) ; ceux du domaine que regarde la caméra restent à 13 px
-au moins une fois projetés (test Playwright) ; un clic ou le focus clavier amène la caméra sur n'importe quel domaine,
+au moins une fois projetés (test Playwright) ; en vue d'ensemble, les noms des technologies sont effacés et les cinq
+codes, à la même taille, dépassent 13 px (test Playwright) ; un clic ou le focus clavier amène la caméra sur n'importe quel domaine,
 y compris en animations réduites.
 
 **The 200 % Rule.** À 200 % de taille de texte (réglage du navigateur), de 320 px à l'écran le plus large, la page ne
@@ -429,9 +437,11 @@ terminal à 10 px, cercles et capsules pour les stations et les badges seulement
 | `--dot-tag` | 0.5rem | pastille de couche dans un tag |
 | `--dot-transit` | 0.375rem | requête en transit |
 | `--scene-height` | clamp(26rem, 100svh − 19rem, 34rem) | fenêtre de la scène en volume du hero : sous le titre, elle tient dans l'écran d'un portable 1366 × 768 |
-| `--scene-legend` | 18rem | colonne de la légende posée sur la scène (marges comprises), à droite dès 47rem de scène |
-| `--scene-legend-bg` | encre à 82 % | fond de la légende : la scène passe derrière, à peine visible |
-| `--scene-focus` | (100 % − `--scene-legend`) / 2 | point visé quand la légende est à droite : milieu de la place libre |
+| `--scene-legend` | 18rem | colonne de la légende d'un domaine arrêté, posée sur la scène (marges comprises), à droite dès 47rem de scène |
+| `--scene-legend-bg` | encre à 90 % | fond de la légende : la scène passe derrière, à peine visible (les liens ne barrent pas son titre) |
+| `--scene-bleed` | 0 ; dès 80em (100vw − `--layout-max`) / 2 + `--layout-gutter` | débord de la scène à droite de la colonne, jusqu'au bord de la fenêtre |
+| `--scene-focus` | (100 % − `--scene-bleed`) / 2 | point de fuite : milieu de la colonne, hors débord ; pour un domaine arrêté, l'objectif glisse d'une demi-légende (`translate`) |
+| `--text-kinetic` | clamp(1.5rem, 1.2rem + 1.1vw, 2rem) | titre cinétique du hero, un cran sous headline |
 | `--scene-perspective` | 820px | perspective de la scène |
 | `--scene-hub` / `--scene-sub` | 1.625rem / 1rem | anneau d'un moyeu / du sous-moyeu des agents (à distance 0) |
 | `--text-scene-hub` / `--text-scene` | 1.4375rem / 0.875rem | code d'un moyeu / libellé d'une technologie (à distance 0) |
@@ -439,6 +449,11 @@ terminal à 10 px, cercles et capsules pour les stations et les badges seulement
 | `--scene-lift` | 18px | libellés avancés vers la caméra, par-dessus les liens ; anneaux et points de moitié |
 | `--scene-halo` | halo d'encre 2 / 4 / 6 px | cerne des libellés de la scène, à la place d'une plaque : les liens derrière s'effacent autour des lettres |
 | `--scene-fog` / `--scene-fog-min` | 950 / 0.12 | brume : profondeur (px) où l'opacité tombe à son minimum |
+| `--scene-fog-min-overview` | 0.4 | plancher de brume en vue d'ensemble : le domaine du fond (DATA) reste lisible |
+| `--scene-floor-line` | paper-faint à 60 % | grille du sol sous la scène |
+| `--scene-lens` | 820 | perspective sans unité (`--scene-perspective` en découle) : calcul de la taille des codes en vue d'ensemble |
+| `--scene-overview-code` | 0.85 | vue d'ensemble : codes à cette part de `--text-scene-hub`, tous à la même taille à l'écran |
+| `--scene-floor-edge` | 35 % | part de chaque ligne du sol fondue à chacun de ses bouts |
 | `--scene-near` / `--scene-near-fade` | 520 / 200 | ce qui frôle la caméra s'efface (px) |
 | `--scene-dim` / `--scene-dim-zoom` | 0.55 / 0.12 | domaines que la caméra ne regarde pas : visite / zoom |
 | `--scene-dim-label` | 0.35 | × `--scene-dim` : technologies des domaines non regardés pendant la visite (texture de profondeur ; pleines en vue d'ensemble) |
@@ -694,32 +709,47 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
 
 ### Hero (titre cinétique et graphe des compétences)
 - **Composition grand écran** (≥ 80em, 1280 px) : grille de 12 colonnes, les deux colonnes alignées en haut ; texte
-  sur 4 (nom en display dans le H1, rôle en title, stack, CTA), titre et graphe sur 8. Le rôle reste en title : le
-  titre cinétique est le seul second niveau. Sous 80em, titre et graphe viennent après les CTA, sur toute la largeur
+  sur 4 (nom en display dans le H1, rôle en title, stack, CTA), titre et graphe sur 8 ; la scène du graphe déborde à
+  droite de sa colonne jusqu'au bord de la fenêtre (`--scene-bleed`), sans défilement horizontal, pour que le graphe
+  respire sur les grands écrans. Le rôle reste en title : le titre cinétique (kinetic, un cran sous headline) est le
+  seul second niveau. Sous 80em, titre et graphe viennent après les CTA, sur toute la largeur
   (à côté du texte, entre 1024 et 1280 px, le graphe serait trop étroit pour ses libellés).
 - **Aucun produit** : ni icône, ni ligne, ni nom dans le titre ni dans le graphe (ils sont dans la section Produits) ;
   seules les phrases du détail d'un domaine (légende, liste) citent le produit où une technologie a servi.
 - **Titre cinétique** : « Je construis » puis une réalisation par domaine, dans l'ordre des couches (FR : des apps
   mobiles et web ; des API temps réel ; des agents LLM en production ; des infras pour plus de 3 M de membres ; des
-  abonnements et paiements in-app), en headline bold Overpass, soulignée (`--stroke-line`) dans la couleur du domaine.
-  Les cinq réalisations sont empilées dans la même cellule : la hauteur ne bouge pas. La sortante s'efface
+  abonnements et paiements in-app), en kinetic bold Overpass, soulignée (`--stroke-line`) dans la couleur du domaine.
+  En vue d'ensemble (desktop), une sixième phrase dit tout le périmètre, « des produits de bout en bout » (EN :
+  products end to end), soulignée à la couleur de l'API comme la méthode de la requête : la phrase de l'UI ne
+  revient qu'avec la caméra sur l'UI.
+  Les six phrases (vue d'ensemble et cinq réalisations) sont empilées dans la même cellule : la hauteur ne bouge pas. La sortante s'efface
   (`--duration-quick`), puis l'entrante arrive en fondu avec un glissement de `--space-2` (`--duration-base`) : jamais
   deux phrases l'une sur l'autre. Une réalisation reste `--duration-cycle` (4,2 s, le temps de lire le graphe) à
-  l'écran. Le défilement s'arrête au survol ou au focus du graphe, hors écran (le graphe ; dans la liste, le titre),
-  onglet masqué, quand un domaine est ouvert et sur demande : bouton « Pause » / « Lecture » (noms lus : « Pause du
-  titre animé » / « Lecture du titre animé » : ils commencent par le libellé visible ; pas d'`aria-pressed` en plus).
+  l'écran. **En boucle** : vue d'ensemble (`--duration-rest`, 5 s, sa phrase au titre), puis les cinq
+  réalisations, puis retour à la vue d'ensemble et à sa phrase, et le tour suivant. La vue d'ensemble
+  d'entrée compte ses 5 s à partir de l'arrivée de la caméra. Dans la liste (sous 48em), pas de vue d'ensemble : les
+  cinq réalisations s'enchaînent en boucle, chacune `--duration-cycle`. Le défilement
+  s'arrête au survol ou au focus du graphe, hors écran (le graphe ; dans la liste, le titre), onglet masqué, quand un
+  domaine est ouvert et sur demande : bouton « Pause » / « Lecture » ; la minuterie repart de zéro à chaque relance (le
+  pas suivant attend une durée entière). Les deux libellés sont empilés dans la même cellule : le bouton garde la
+  largeur du plus long, rien ne bouge autour quand il change ; bord en papier effacé (noms lus : « Pause du titre
+  animé » / « Lecture du titre animé » : ils commencent par le libellé visible ; pas d'`aria-pressed` en plus).
   Lecteurs d'écran : la phrase entière, une fois ; le titre animé est `aria-hidden`.
 - **Accroche** sous le titre, body-sm papier atténué : « Le développeur senior qui fait le lien entre le mobile, le
   back, le cloud et l'IA. » La polyvalence comme atout d'une équipe.
 - **Scène en volume** (dès 48em ; `SkillGraph.vue`, géométrie dans `src/data/skills.js`) : le graphe est un seul
   objet rigide en CSS 3D, vu par une caméra. Aucun nœud n'est déplacé en JavaScript : la caméra est une transformation
   (cible, recul, lacet, tangage) portée par six propriétés CSS enregistrées (`@property`), que le navigateur anime ;
-  rien ne peut trembler. Fenêtre de `--scene-height`, perspective `--scene-perspective`, bords fondus : le graphe
+  rien ne peut trembler. Tangage positif : plongée. La caméra est toujours au-dessus du sol et regarde la scène d'en
+  haut, jamais d'en dessous. Fenêtre de `--scene-height`, perspective `--scene-perspective`, bords fondus : le graphe
   peut sortir du cadre, on n'en voit pas tout à la fois. **Disposition** : l'API au cœur ; UI et PAY devant, l'IA en
   retrait, DATA au fond ; les agents entre l'IA et le visiteur. **Profondeur** : ce qui est loin est plus petit
   (perspective) et plus pâle (brume calculée en CSS pour chaque élément à partir de sa position et de la caméra :
-  `--scene-fog`, `--scene-fog-min`) ; ce qui frôle la caméra s'efface (`--scene-near`). Un sol de plan (grille
-  ink-line) fuit vers l'horizon sous la scène.
+  `--scene-fog`, `--scene-fog-min`) ; ce qui frôle la caméra s'efface (`--scene-near`). Un sol de plan est posé juste sous le graphe
+  (`FLOOR` et `floorLines` de `skills.js`) : une grille de vraies lignes, des rubans couchés comme les liens
+  (`--stroke-active`, `--scene-floor-line`), et non une texture. Vue en rasant, une texture se hache en pointillés qui
+  scintillent ; un ruban reste continu. Sa portée est une ellipse centrée un peu en avant de la scène : chaque ligne
+  pâlit d'autant qu'elle est loin du centre et se fond à ses bouts (`--scene-floor-edge`), avant d'être vue en rasant.
 - **Nœuds** : tournés face à la caméra (libellés toujours lisibles de face). **Moyeu** : anneau `--scene-hub` à la
   couleur du domaine (plein pour le domaine regardé), code en `--text-scene-hub` bold Overpass au-dessus à droite,
   cerné d'un halo d'encre (`--scene-halo`) ; le nom complet est dans le nom du bouton. **Technologies** (`explain.tech`, cinq à huit par
@@ -730,40 +760,68 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   contenus). Les libellés sont avancés de `--scene-lift` vers la caméra, anneaux et points de moitié : toujours
   par-dessus les liens qui passent à côté ou y aboutissent. Pendant la visite, les technologies des autres domaines
   sont plus pâles encore (`--scene-dim-label`).
-- **Liens** : rayons de chaque moyeu (`--stroke-scene`, ink-line) et liens entre domaines (`--stroke-scene-major`,
-  papier effacé), chacun fait de deux rubans croisés (vu par la tranche, l'un reste visible). Ceux du domaine regardé
+- **Liens** : rayons de chaque moyeu (`--stroke-scene`, ink-line), droits, et liens entre moyeux (entre domaines,
+  IA → agents ; `--stroke-scene-major`, papier effacé), des fils courbes qui ploient un peu vers le sol comme des
+  câbles (`wire` de `skills.js` : courbe de Bézier en `SEGMENTS` rubans droits, flèche `SAG` de la longueur). Chaque
+  ruban est fait de deux rubans croisés (vu par la tranche, l'un reste visible). Ceux du domaine regardé
   prennent sa couleur (lien entre domaines : la couleur du domaine qui n'est pas l'API). Des requêtes en transit
-  (`--dot-transit`, `--duration-travel`, déphasées d'un lien à l'autre) parcourent les liens entre domaines du domaine
-  regardé, une fois la caméra arrivée, jamais en pause ni hors écran.
-- **Caméra** : entrée de loin et de biais (`--duration-camera-intro`) jusqu'à une vue d'ensemble de trois quarts
-  où les cinq moyeux et leurs codes tiennent dans le cadre (test Playwright) ; la légende arrive avec la caméra ;
-  au premier changement du titre, elle va de domaine en domaine (`--duration-camera`, `--ease-camera` : départ et
-  arrivée doux, sans rebond), chaque domaine vu de son côté. Les domaines qu'elle ne regarde pas s'atténuent
+  (`--dot-transit`, `--duration-travel`, déphasées d'un lien à l'autre) suivent les fils (segment après segment, `@keyframes travel-seg`) du domaine
+  regardé (en vue d'ensemble, tous les liens entre domaines), une fois la caméra arrivée, jamais en pause ni hors
+  écran.
+- **Caméra** : entrée de loin et de biais (`--duration-camera-intro`) jusqu'à une vue d'ensemble de trois quarts,
+  plongeante, tournée de l'autre côté que l'entrée, où tout le graphe tient dans le cadre sans qu'aucun code en
+  chevauche un autre (test Playwright) ; l'invite arrive avec la caméra ; puis elle va de domaine en domaine
+  (`--duration-camera`, `--ease-camera` : départ et arrivée doux, sans rebond), chaque domaine vu de son côté, assez
+  près pour remplir la colonne ; le tour fini, elle recule et pivote jusqu'à la vue d'ensemble (même glissé que
+  l'entrée), y reste `--duration-rest`, et repart pour un tour. **Vue d'ensemble = vitrine** : les cinq domaines
+  allumés, chacun dans sa couleur (anneaux pleins, liens allumés, lien entre domaines à la couleur de celui qui n'est
+  pas l'API), sous la requête qui l'a servie, en tête de la scène, à gauche (`GET /competences 200 OK`, `GET /skills`
+  en anglais, même voix que l'ouverture des sections : méthode dans la couleur de l'API, chemin en mono papier, statut
+  en status-ok ; elle arrive avec la caméra ; pendant la visite et au zoom, son chemin suit le domaine regardé,
+  `/competences/data`, méthode à sa couleur), requêtes en transit et respiration : tout le périmètre, du mobile aux LLM, d'un coup d'œil. De si loin,
+  les noms des technologies seraient illisibles et se chevaucheraient : ils s'effacent (`--duration-base`), restent
+  leurs points et leurs rayons. Les cinq codes y ont la même taille à l'écran quelle que soit leur profondeur (grossis
+  de L / (L − zc), L : `--scene-lens` ; × `--scene-overview-code`), sans brume : aucun domaine ne passe devant les
+  autres. Le plancher
+  de brume y monte (`--scene-fog-min-overview`) : DATA, au fond, reste lisible. Elle est réglée pour la scène la plus
+  haute et la plus large ; plus basse (portable 1366 × 768) ou plus étroite à droite du point de fuite (tablette en
+  paysage), la caméra recule d'autant (`overviewAt` de `skills.js`) : tout le graphe, codes et technologies, tient
+  dans le cadre (test Playwright). Les domaines qu'elle ne regarde pas s'atténuent
   (`--scene-dim`). Au clavier, elle suit le moyeu qui a le focus (`:focus-visible` ; le focus donné par un clic ne
   compte pas). La scène se tourne vers la souris (`--scene-tilt-*`, `--duration-tilt`, souris seulement) et
-  respire au repos (`--scene-drift-*`, `--duration-drift`), en pause avec le titre et hors écran. Chaque domaine,
-  pendant la visite et zoomé, tient entre le bord gauche et la légende (`--space-2` avant elle), ses libellés entiers, sans chevauchement et à
+  respire (`--scene-drift-*`, `--duration-drift`), en pause avec le titre et hors écran.
+  Le point de fuite est au milieu de la colonne (`--scene-focus`), porté par un objectif (`.lens`, perspective) ; pour
+  un domaine arrêté, l'objectif glisse d'une demi-légende vers la gauche (`translate`, pendant le travelling) : le
+  domaine tient au milieu de la place libre. Seules des transformations sont animées, jamais `left` ni
+  `perspective-origin`. Chaque domaine, pendant la visite
+  et zoomé (avant la légende, `--space-2` avant elle), tient dans le cadre, ses libellés entiers, sans chevauchement et à
   13 px au moins, son moyeu cliquable en son centre, au-dessus du pli quand le hero est en deux colonnes, de 800 à
-  1920 px et à 1366 × 768 (réglages par domaine : `FRAME` de
-  `skills.js` ; test Playwright). Sans clic, la vue d'ensemble cède à la visite au plus tard un cycle après
-  l'arrivée de la caméra.
-- **Légende** (dès 48em) : le domaine que regarde la caméra. Dès 47rem de scène, elle est posée sur la scène, à
-  droite (`--scene-legend`, fond d'encre translucide `--scene-legend-bg`, filet ink-line à gauche, marges
-  `--space-4`, contenu ancré en haut à `--space-6`) : la scène garde toute la largeur et passe derrière elle ; la
-  caméra vise le milieu de la place libre (`--scene-focus`), où le domaine regardé tient entier. En deçà, sous la
-  scène. Titre (code dans la couleur du domaine, nom en body bold), phrase d'accroche en body-sm papier, puis une
-  invite en label papier atténué (« Choisissez un domaine pour vous y arrêter. ») ; à l'arrêt, l'invite laisse la
-  place aux trois points, en label papier atténué, marqués d'un tiret dessiné à la couleur du domaine. Ancrée en
-  haut : code et nom ne bougent pas d'un domaine à l'autre. Les cinq notes sont empilées dans la même
-  cellule : la sortante s'efface, puis l'entrante arrive, comme le titre. Pendant la visite, la légende est masquée aux
-  lecteurs d'écran (elle changerait sous leur curseur ; les moyeux donnent accès au détail) ; arrêtée, elle est lue.
+  1920 px et à 1366 × 768 (réglages par domaine, cible, recul, lacet et au besoin tangage : `FRAME` de
+  `skills.js` ; test Playwright).
+- **Invite** (dès 48em) : sous la scène, à gauche, en label papier atténué (« Choisissez un domaine pour vous y
+  arrêter. ») ; jamais sur le graphe. Elle arrive avec la caméra et s'efface quand un domaine est arrêté (la légende
+  prend le relais). Rien ne répète sur la scène le domaine regardé : le titre le dit déjà. Pas de légende permanente :
+  la scène garde toute sa largeur pendant la visite.
+- **Légende** (dès 48em, domaine arrêté seulement) : le détail du domaine. Dès 47rem de scène, elle est posée sur la
+  scène, à droite de la colonne et de la hauteur de la scène (`--scene-legend`, fond d'encre translucide
+  `--scene-legend-bg`, filet ink-line à gauche, marges `--space-4`, contenu ancré en haut à `--space-6`) : la scène
+  s'arrête à son bord gauche (`clip-path`, `--duration-base`) ; rien ne passe derrière son texte ni ne ressort dans le
+  débord. Son titre prend l'anneau de focus quand le clavier l'ouvre, avec `--space-1` d'air de chaque côté. En deçà, sous la
+  scène. Elle arrive en fondu. Titre (code dans la couleur du domaine, nom en body bold), phrase d'accroche en body-sm
+  papier, puis les trois points, en label papier atténué, marqués d'un tiret dessiné à la couleur du domaine. Ancrée
+  en haut : code et nom ne bougent pas d'un domaine à l'autre. Les cinq notes sont empilées dans la même cellule :
+  d'un domaine arrêté à l'autre, la sortante s'efface, puis l'entrante arrive, comme le titre.
 - **Domaine arrêté** : le moyeu est un bouton (`aria-expanded`). Un clic arrête la visite sur ce domaine et zoome
-  (travelling avant, les autres domaines presque effacés : `--scene-dim-zoom`) ; la légende devient son détail
-  (ses trois points, « Arrêté sur ce domaine. » et « Reprendre la visite » ; le bouton « Pause » du titre s'efface :
+  (travelling avant, les autres domaines presque effacés : `--scene-dim-zoom`) ; la légende s'ouvre sur son détail
+  (ses trois points et « Reprendre la visite » ; le bouton « Pause » du titre s'efface :
   une seule commande) et vient à l'écran si elle dépasse du pli, une fois le
   travelling fait (annulé si le visiteur fait défiler entre-temps). Au clavier, le focus
   passe au titre de la légende. Un second
-  clic, « Reprendre la visite » (qui relance aussi un titre en pause) ou Échap relance la visite depuis ce domaine, le focus revient au moyeu (Échap : s'il
+  clic, « Reprendre la visite » (qui relance aussi un titre en pause) ou Échap relance la visite **tout de suite** :
+  la caméra passe au domaine suivant (après PAY, à la vue d'ensemble), et le survol ne l'arrête plus tant que le
+  pointeur reste sur le graphe (il y est encore : il vient de cliquer). Titre en pause, le second clic et Échap
+  laissent la caméra sur le domaine. Au clavier, le focus rendu au moyeu garde la caméra sur lui et arrête la visite
+  (comme tout focus clavier dans le graphe) : elle repart quand le focus en sort. Le focus revient au moyeu (Échap : s'il
   était dans le hero). Le sous-moyeu des agents arrête la visite sur l'IA (souris). Les têtes de bande du plan
   Produits arrêtent la visite sur leur domaine (voir Plan du réseau) : la page remonte au hero, la scène et sa légende
   viennent entières à l'écran, avec « Retour au plan des produits ».
@@ -774,8 +832,8 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   atténué, tiret dessiné) et arrête le titre ; le chevron, un second appui ou Échap le referme, sans bouton « Fermer ».
 - **Animations réduites** : pas de défilement du titre (première réalisation, les domaines la changent au clic), pas de
   bouton Pause, ni minuterie, ni requête en transit ; ni entrée, ni vue d'ensemble, ni travelling, ni inclinaison, ni
-  respiration. La caméra regarde le domaine du titre ; un clic sur un moyeu (ou le focus clavier) la pose d'un coup
-  sur son domaine, zoomé et lisible, et allume sa légende : une coupe, pas un mouvement.
+  respiration. La caméra regarde le domaine du titre ; le focus clavier sur un moyeu la pose d'un coup sur son domaine,
+  un clic aussi, zoomé et lisible, et ouvre sa légende : une coupe, pas un mouvement.
 
 ### Frise du parcours
 Section `#parcours`, « Parcours » dans la navigation, entre Produits et Méthode : ouverture (`04`, `$ git log
@@ -888,7 +946,7 @@ par `node scripts/og-image/render.mjs`.
 
 ### Mouvement
 - **Durées** : instant 100 ms (couleur), quick 180 ms (état), base 280 ms (panneau), slow 600 ms (recentrage du plan),
-  travel 2,4 s (segment parcouru), blink 1 s (curseur), hold 8 s (état « Copié »), cycle 4,2 s (titre cinétique), camera
+  travel 2,4 s (segment parcouru), blink 1 s (curseur), hold 8 s (état « Copié »), cycle 4,2 s (titre cinétique), rest 5 s (vue d'ensemble du graphe entre deux tours), camera
   1,8 s et camera-intro 2,4 s (caméra du graphe du hero), tilt 900 ms (inclinaison vers la souris), drift 22 s
   (respiration de la scène).
 - **Courbes** : `--ease-out` `cubic-bezier(0.2, 0, 0, 1)` pour les entrées, déplacements et changements d'état ;
