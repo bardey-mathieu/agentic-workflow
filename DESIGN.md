@@ -672,7 +672,11 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   Billing », sans capsule, pour ne pas brouiller ces deux époques. Sources uniques : les stations de chaque produit dans
   `products.items[].stations` (`src/i18n/fr.js`, `en.js`) ; correspondances et couleurs dans
   `src/data/network.js`.
-- **Au repos** : lignes en papier effacé (3 px), stations au repos, aucun produit sélectionné.
+- **Au repos** : lignes en papier effacé (3 px), stations au repos, aucun produit sélectionné, jusqu'à l'arrivée sur
+  le plan : quand sa moitié est à l'écran (ou qu'il occupe la moitié de la fenêtre), noov.ai (la première ligne) est
+  choisi de lui-même, une seule fois (sauf si un lien vers une fiche a déjà choisi), sur toutes les largeurs. Ensuite,
+  une ligne reste toujours choisie. Sans plan collé, la réponse qui s'ouvre alors sous le plan ne fait pas sauter les
+  fiches à l'écran quand on arrive par le bas (la page est recalée d'autant).
 - **Sélection d'un produit** : par quatre boutons de ligne (nom du produit, `aria-pressed`) au-dessus du plan. Sa ligne
   s'allume par un second tracé de 5 px en papier ; les autres lignes restent effacées. Le tracé descend du haut de la
   bande UI à la station PAY en `--duration-slow`, à vitesse constante, bande après bande (`--b`, durée d'une bande
@@ -682,7 +686,8 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   couleurs arrivent en fondu, sans délai. Dans une correspondance, seule la station de la ligne choisie s'allume :
   une station simple (`--station`, 12 px, trait 3 px de la couleur de la couche) apparaît en fondu, centrée sur sa voie
   dans le bout de la capsule ; la capsule et l'autre ligne restent au repos. Le diamètre des stations allumées reste
-  ainsi le même tout le long de la ligne. Un second appui rend le plan au repos. La fiche produit et la requête
+  ainsi le même tout le long de la ligne. Un second appui ne rend pas le plan au repos : il ramène la fiche (plan
+  collé). La fiche produit et la requête
   `GET /produits/<id>` s'ouvrent à côté (dessous en mobile).
 - **Section Produits** (`#produits`, « Produits » dans la navigation, entre Profil et Parcours) : ouverture, titre,
   une phrase d'introduction (body, papier atténué), puis le plan et les fiches.
@@ -705,9 +710,14 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   - Requête en transit : une station qui se déplace (`--station`, fond encre, trait de la couleur de la couche),
     visible sur le trait papier de la ligne allumée.
   - À partir de 80em : plan sur 7 colonnes, fiches en colonne sur 5. Si l'écran fait au moins 37,5em de haut (un
-    portable 1366 × 768 compris), le plan reste collé sous l'en-tête (`sticky`) et la fiche choisie est amenée à
-    l'écran à côté de lui (défilement doux, instantané avec animations réduites). Sans plan collé, rien ne défile tout
-    seul. En dessous de 80em : plan, puis les fiches en grille (`--card-min`).
+    portable 1366 × 768 compris), le plan reste collé sous l'en-tête (`sticky`). La fiche choisie au bouton se cale en
+    haut, à côté de lui, son haut aligné sur celui du plan (défilement doux, instantané avec animations réduites ; le
+    suivi ci-après se tait pendant ce défilement, pour ne pas choisir les fiches traversées). Faire défiler les fiches
+    choisit la ligne de la fiche en haut : la dernière dont le haut a passé la ligne de lecture, au tiers de la hauteur
+    utile sous l'en-tête et au plus à une demi-fiche (la plus courte) sous son haut calé, pour qu'une fiche calée reste
+    choisie sur un écran très haut (la première tant qu'aucune ne l'a passée ; le suivi ne commence qu'après l'arrivée
+    sur le plan). Sans plan collé, rien ne défile tout seul et le
+    défilement des fiches ne change pas la ligne choisie (le plan n'est plus à l'écran). En dessous de 80em : plan, puis les fiches en grille (`--card-min`).
   - Code public : liens de 44 px de haut, un dépôt par ligne. Un lien qui ouvre un
     nouvel onglet le dit aux lecteurs d'écran.
   - Les stations y sont du dessin (`aria-hidden`) ; l'équivalent texte est dans chaque bande, juste après le lien de
