@@ -15,6 +15,7 @@ colors:
   line-data: "#8DB580"
   line-pay: "#D07A5A"
   status-ok: "#8DB580"
+  status-error: "#D07A5A"
   term-command: "#F9F1A5"
 typography:
   display:
@@ -197,6 +198,8 @@ badge de méthode) et toujours avec son code texte.
 | line-pay | Terre cuite | Paiements et exploitation | PAY |
 
 **Statut** : `status-ok` est un alias de la sauge pour « disponible » et `200 OK` ; il s'accompagne toujours du mot.
+`status-error` est un alias de la terre cuite pour « Échec » et les champs en erreur du formulaire de contact ;
+toujours avec le mot ou le message (5,7:1 sur ink).
 
 **Commande** : `term-command`, le jaune pâle de PowerShell (Windows Terminal), colore la seule commande saisie dans le
 terminal du Profil (`whoami`). Hors des couches, une occurrence par écran, jamais ailleurs.
@@ -348,7 +351,9 @@ Chaque section s'ouvre par un numéro de station et le nom de la section en labe
 la rangée des ancres ne suit pas, l'ouverture dit où l'on est) et une ligne de requête mono, puis un titre-affirmation
 (exception : le Profil, dont le terminal affiche déjà la commande sous le titre, n'a pas de ligne de requête). La
 ligne de requête est de la signalétique : `aria-hidden="true"`, traduite dans `src/i18n/fr.js` et `en.js`, jamais
-présentée comme un appel réel. Une commande (Parcours, Méthode, Contact) remplace la requête HTTP : l'invite `$` en papier
+présentée comme un appel réel. Seule exception, Contact avec son formulaire : `POST /api/contact` est la requête que le
+formulaire envoie vraiment, sans statut à l'ouverture (le statut réel s'affiche sous le bouton d'envoi). Une commande
+(Parcours, Méthode, et Contact sans formulaire) remplace la requête HTTP : l'invite `$` en papier
 atténué, puis la commande en papier, sans couleur de couche ni statut. Le gabarit est un composant,
 `SectionOpener.vue` (numéro, requête ou commande facultative).
 | N° | Section | Requête (signalétique) | Contenu |
@@ -358,7 +363,7 @@ atténué, puis la commande en papier, sans couleur de couche ni statut. Le gaba
 | 03 | Produits | `GET /produits` | plan du réseau, quatre boutons de ligne, quatre fiches produit |
 | 04 | Parcours | `git log --graph` | un commit par poste de 2004 à aujourd'hui, branches des produits portés, formations |
 | 05 | Méthode | `claude /feature "section Méthode"` | circuit d'une feature : une ligne qui change de voie entre moi et les agents (pas d'ancre dans la navigation) |
-| 06 | Contact | `mail --to` | lignes de contact, ligne GitHub |
+| 06 | Contact | `POST /api/contact` (`mail --to` sans formulaire) | formulaire de contact, lignes de contact, ligne GitHub |
 | — | Pied de page | aucune | une ligne « © année Mathieu Bardey · Bordeaux, France » |
 
 ### Premier écran mobile (< 768 px)
@@ -590,7 +595,8 @@ clés courtes et leurs valeurs alignées. Son contenu est réel : ce n'est pas u
   serait un chiffre inventé.
 - **Réponse** : bloc JSON en mono sur encre relevée, même coloration neutre que le terminal.
 - **Mention** : aucune. Le site n'a aucune démonstration : les lignes de requête sont une signalétique, jamais
-  présentées comme un appel réel, et le mot « simulé » n'apparaît nulle part.
+  présentées comme un appel réel (exception : `POST /api/contact`, voir Formulaire de contact), et le mot « simulé »
+  n'apparaît nulle part.
 
 ### Bloc de code
 Pour les dépôts GitHub publics et tout extrait : même surface et même coloration neutre que le terminal, sans invite.
@@ -932,7 +938,41 @@ hors de ces lignes.
   suivantes descendent le temps de l'échec puis remontent : accepté, l'échec est rare et la phrase doit se voir. Un nouveau clic est annoncé à nouveau.
 - **Mise en page** : empilée (titre, chapeau, lignes) jusqu'à 1023 px ; à partir de 1024 px, titre et chapeau à gauche,
   lignes à droite, calées en haut sur le titre, `--space-7` sous l'ouverture : 6/6 jusqu'à 1279 px (le titre tient en
-  deux lignes), puis la grille 5/7 du Profil.
+  deux lignes), puis la grille 5/7 du Profil. Avec le formulaire (voir ci-dessous), il prend la place des lignes : titre,
+  chapeau puis lignes à gauche, formulaire à droite, calé en haut sur le titre ; empilé : titre, chapeau, formulaire,
+  lignes.
+
+### Formulaire de contact
+`ContactForm.vue`, dans `#contact`, envoyé pour de vrai à `POST /api/contact` (worker `worker/index.js`). Affiché
+seulement si la clé Turnstile est renseignée (`config.turnstileSiteKey`) ; sinon la section garde ses lignes à droite et
+sa commande `mail --to`. La ligne e-mail et son bouton Copier restent : c'est le recours de tout échec.
+- **Champs** : « Votre nom », « Votre e-mail », « Votre message » (6 lignes, redimensionnable en hauteur) : « Votre »
+  les distingue de la ligne « E-mail » voisine, qui est mon adresse. Libellé en label papier atténué (capitales, comme
+  ceux des lignes de contact) au-dessus du champ, `--space-2` d'écart, `--space-5` entre deux champs.
+  Champ sur ink-raised, bordure 1 px paper-faint (3,8:1), rayon 4 px, padding `--space-3` × `--space-4`, texte body
+  papier, 44 px au moins. Survol : bordure paper-muted ; focus : anneau papier ; saisie automatique : même surface et
+  même encre (pas le fond du navigateur). Aucun texte indicatif dans les champs : le libellé suffit.
+- **Erreurs** : vérifiées à l'envoi, jamais pendant la frappe. Bordure status-error et, sous le champ, le problème et
+  ce qu'il faut faire en body-sm status-error (« Indiquez une adresse e-mail valide, par exemple nom@entreprise.fr. »),
+  relié par `aria-describedby` ; le premier champ en erreur prend le focus une fois l'erreur rendue, pour qu'elle soit
+  lue avec lui. Corriger le champ efface son erreur.
+- **Envoi** : bouton « Envoyer le message » au style CTA principal, seul de l'écran (le bouton Contact de l'en-tête
+  s'efface tant que le formulaire est à l'écran). Pendant l'envoi, « Envoi… » (libellés superposés : la largeur ne
+  bouge pas), fond paper-hover et `aria-disabled`.
+- **Résultat** : sous le bouton, dans une région `role="status"` toujours présente, amené à l'écran (sans défilement
+  animé avec animations réduites). D'abord la vraie requête en voix machine, `aria-hidden` : `POST /api/contact` puis
+  le vrai statut HTTP, code et libellé anglais (`202 Accepted` en status-ok, `502 Bad Gateway`, `403 Forbidden`… en
+  status-error) ; sans réponse du serveur (connexion coupée, jeton antispam non obtenu), le mot seul (« Échec »).
+  Puis une phrase en body papier. Succès : « **Message envoyé.** Je vous réponds à camille@… » (l'adresse saisie, pour
+  qu'une faute de frappe se voie), champs vidés. Échec : la cause (antispam, connexion, serveur) et l'adresse e-mail
+  en lien `mailto:` ; les champs restent remplis.
+- **Données** : sous le bouton, en body-sm papier atténué, à quoi servent les données, que rien n'est conservé sur le
+  site, et le service antispam (Cloudflare Turnstile).
+- **Anti-spam** : Turnstile en mode discret (`interaction-only`, thème sombre), chargé quand le formulaire approche de
+  l'écran ou au premier focus ; son conteneur ne prend de place que s'il pose une question, et l'attente du jeton se
+  suspend pendant ce temps. Un champ piège réduit à un pixel masqué (`sr-only`), hors tabulation, `aria-hidden`, au nom
+  qu'aucune saisie automatique ne reconnaît. Le worker vérifie le jeton (action `contact`, nom d'hôte), l'origine, le
+  type, la taille et les champs.
 
 ### Cas d'étude (noov.ai)
 Seconde page du site, `cas-etude-noov.html` (entrée `src/case-study/`, construite par une seconde passe de Vite : voir
@@ -1049,5 +1089,6 @@ section ne laisse voir un autre fond), `color-scheme: dark` et la couleur de th�
 - **Don't** dessiner de fausses fenêtres (pastilles rouge, jaune, vert), d'emoji ou d'icône décorative. Seule exception :
   la barre de titre du terminal du Profil, façon Windows Terminal (onglet, réduire, agrandir, fermer), d'un trait
   papier atténué, non cliquable.
-- **Don't** afficher de durée de requête, ni faire croire qu'une requête touche un serveur réel.
+- **Don't** afficher de durée de requête, ni faire croire qu'une requête de signalétique touche un serveur réel (seule
+  `POST /api/contact`, celle du formulaire, part vraiment).
 - **Don't** laisser une couleur porter seule une information.

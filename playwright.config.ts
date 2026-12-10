@@ -6,6 +6,11 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.PORT) || 4173; // PORT vide ou invalide : port par défaut
 const BASE_URL = process.env.BASE_URL;
 
+// Formulaire de contact : le build de test renseigne une clé Turnstile (la clé de test publique de Cloudflare) et
+// remplace le script Turnstile par un faux, sans réseau : il donne un jeton, ou appelle error-callback si la page a posé
+// window.__turnstileFail. L'envoi (POST /api/contact) est intercepté dans les tests.
+const TURNSTILE_STUB = `(function(){var o;function go(){setTimeout(function(){window.__turnstileFail?o['error-callback']():o.callback('test-token')},0)}window.turnstile={render:function(e,p){o=p;go();return 'w'},reset:function(){go()},remove:function(){}}})()`;
+
 export default defineConfig({
   testDir: 'tests/e2e',
   outputDir: 'test-results/artifacts',
@@ -21,6 +26,10 @@ export default defineConfig({
     ? undefined
     : {
         command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+        env: {
+          VITE_TURNSTILE_SITEKEY: '1x00000000000000000000AA',
+          VITE_TURNSTILE_SRC: `data:text/javascript,${encodeURIComponent(TURNSTILE_STUB)}`,
+        },
         url: `http://localhost:${PORT}`,
         reuseExistingServer: false, // évite de tester par erreur le serveur d'un autre worktree
         timeout: 180_000,

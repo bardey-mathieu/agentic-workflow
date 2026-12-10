@@ -13,6 +13,9 @@ Système visuel : `DESIGN.md` (géré avec la skill impeccable).
   Ses diagrammes Archify y sont des images statiques (SVG sombres dans `public/case-studies/noov/`), jamais le diagramme
   interactif (ni iframe, ni plein écran, ni export) ; ses captures en WebP dans `public/img/case-studies/noov/` ; fichiers listés dans
   `src/data/caseStudy.js`. Originaux et sources de régénération : `_inbox/` (hors git).
+- Worker Cloudflare (`worker/index.js`) : sert `dist/` et reçoit le formulaire de contact (`POST /api/contact` : Turnstile,
+  champ piège, envoi par la liaison `send_email`). Secrets `TURNSTILE_SECRET` et `CONTACT_TO` dans Cloudflare, jamais
+  dans le dépôt ; clé publique Turnstile dans `src/config.js` (vide : formulaire masqué).
 - Node 20.19+ ou 22.12+. `npm run dev` (5173), `npm run build`, `npm run preview` (4173).
 - Bilingue : tout texte est dans `src/i18n/fr.js` **et** `src/i18n/en.js` (même structure). Toute modification de texte se fait dans les deux.
 - Composants (`src/components/`), dans l'ordre de la page :
@@ -20,7 +23,7 @@ Système visuel : `DESIGN.md` (géré avec la skill impeccable).
   - `HeroSection.vue` : nom, rôle, stack, CTA ; `SkillGraph.vue` : titre cinétique « Je construis … » et graphe des compétences par domaine (liste sous 48em).
   - `ProfileSection.vue` : terminal façon neofetch (`whoami`).
   - `ProductsSection.vue` : plan du réseau (5 bandes de couche × 4 lignes de produit, capsules de correspondance) et fiches produit.
-  - `CareerSection.vue` : parcours en `git log --graph` ; `MethodSection.vue` : circuit d'une feature avec les agents IA (sans ancre) ; `ContactSection.vue` : lignes de contact ; `TheFooter.vue`.
+  - `CareerSection.vue` : parcours en `git log --graph` ; `MethodSection.vue` : circuit d'une feature avec les agents IA (sans ancre) ; `ContactSection.vue` : formulaire (`ContactForm.vue`) et lignes de contact ; `TheFooter.vue`.
   - `SectionOpener.vue` : ouverture commune des sections (station, numéro, requête).
   - Données du plan et des couches : `src/data/network.js`, `src/data/skills.js`.
   - Cas d'étude noov.ai : `src/case-study/CaseStudyApp.vue` (page), `DiagramEmbed.vue` (diagramme en image statique) ; même
