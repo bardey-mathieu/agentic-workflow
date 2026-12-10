@@ -363,7 +363,7 @@ atténué, puis la commande en papier, sans couleur de couche ni statut. Le gaba
 | 03 | Produits | `GET /produits` | plan du réseau, quatre boutons de ligne, quatre fiches produit |
 | 04 | Parcours | `git log --graph` | un commit par poste de 2004 à aujourd'hui, branches des produits portés, formations |
 | 05 | Méthode | `claude /feature "section Méthode"` | circuit d'une feature : une ligne qui change de voie entre moi et les agents (pas d'ancre dans la navigation) |
-| 06 | Contact | `POST /api/contact` (`mail --to` sans formulaire) | formulaire de contact, lignes de contact, ligne GitHub |
+| 06 | Contact | `POST /api/contact` (`mail --to` sans formulaire) | formulaire de contact, ligne e-mail, canaux en icônes (CV, LinkedIn, GitHub) |
 | — | Pied de page | aucune | une ligne « © année Mathieu Bardey · Bordeaux, France » |
 
 ### Premier écran mobile (< 768 px)
@@ -610,7 +610,7 @@ En bas de la section Produits, en body-sm papier atténué : le libellé « Code
 puis un dépôt par ligne (liste) : son nom en lien texte (44 px de cible, jamais coupé sur son tiret, sauf plus long que la ligne à taille de texte agrandie) et ce qu'il fait,
 repris de sa description GitHub, sans parenthèses. Sous 40em, la description passe sous le nom et lui colle (remontée de
 l'air de la cible) ; les dépôts sont séparés par `--space-3`. À partir de 40em, deux colonnes alignées (nom, puis
-description). Une ligne GitHub équivalente figure dans Contact.
+description). Un lien GitHub équivalent (bouton-icône) figure dans Contact.
 
 ### Fiche produit (carte produit)
 Les quatre produits ont exactement la même anatomie, du plus récent au plus ancien : noov.ai, Spreedl, HugAvenue,
@@ -920,16 +920,21 @@ chiffre (nombre de PR ou de commits : il vieillirait). Aucune animation. On y ar
   se coupe jamais, noms et textes se coupent à la syllabe (`hyphens: auto`).
 
 ### Lignes de contact
-Une ligne par canal, dans l'ordre des actions attendues (e-mail, LinkedIn, CV, GitHub) : libellé en label, valeur en lien texte. L'e-mail a un bouton
-« Copier » qui passe à « Copié » pendant `--duration-hold` et l'annonce en `aria-live="polite"`. Aucun moyen de contact
+La ligne e-mail (libellé en label, adresse en lien texte), puis les autres canaux en icônes, dans l'ordre des actions
+attendues : CV, LinkedIn, GitHub. L'e-mail a un bouton « Copier » qui passe à « Copié » pendant `--duration-hold`
+et l'annonce en `aria-live="polite"`. Aucun moyen de contact
 hors de ces lignes.
 - **Section** : `#contact`, ouverture 06 et commande `$ mail --to` (variante commande de `SectionOpener.vue`, coloration
   neutre du terminal), titre-affirmation et chapeau ; pas de sur-titre. Même encre que le reste de la page.
-- **Lignes** : une liste `dl` entre filets ink-line ; libellé (label, papier atténué) au-dessus de sa valeur, puis à
+- **Ligne e-mail** : une `dl` entre filets ink-line ; libellé (label, papier atténué) au-dessus de l'adresse, puis à
   côté (colonne de `--space-9`) dès 30em, sur la même ligne de base. Empilé, le libellé touche sa valeur : l'air de la
-  cible de 44 px du lien fait l'écart. Valeurs en lien texte body, 44 px de cible ; LinkedIn et GitHub s'ouvrent
-  dans un nouvel onglet et le disent au lecteur d'écran ; sans CV dans la langue courante, le lien sert le PDF
-  français et le dit (« (in French) »).
+  cible de 44 px du lien fait l'écart. Adresse en lien texte body, 44 px de cible.
+- **Canaux en icônes** : sous la ligne e-mail, `--space-5` plus bas, une rangée de boutons-icônes au style CTA
+  secondaire (bordure 1 px paper-faint, papier au survol, rayon 4 px, 44 × 44 px au moins), `--space-3` d'écart :
+  « CV » (ui, semibold) suivi d'une icône de document, puis les marques LinkedIn et GitHub. Icônes de `--space-5`, en
+  aplat papier, `aria-hidden` ; le nom accessible dit le service et le compte (« GitHub, bardey-mathieu »), ou ce
+  qu'est le CV (« CV en PDF, 1 page »). Tous s'ouvrent dans un nouvel onglet et le disent au lecteur d'écran ; sans CV
+  dans la langue courante, le lien sert le PDF français et le dit (« in French »).
 - **Copier** : style CTA secondaire, libellé rogné aux capitales. Les trois libellés (« Copier », « Copié », « Échec »)
   sont superposés, seul l'actif visible : la largeur du bouton ne bouge pas. Absent si le navigateur n'offre pas le
   presse-papiers (le lien `mailto:` reste). En cas d'échec : « Échec » pendant `--duration-hold`, l'adresse est
@@ -939,8 +944,10 @@ hors de ces lignes.
 - **Mise en page** : empilée (titre, chapeau, lignes) jusqu'à 1023 px ; à partir de 1024 px, titre et chapeau à gauche,
   lignes à droite, calées en haut sur le titre, `--space-7` sous l'ouverture : 6/6 jusqu'à 1279 px (le titre tient en
   deux lignes), puis la grille 5/7 du Profil. Avec le formulaire (voir ci-dessous), il prend la place des lignes : titre,
-  chapeau puis lignes à gauche, formulaire à droite, calé en haut sur le titre ; empilé : titre, chapeau, formulaire,
-  lignes.
+  chapeau puis canaux à gauche, formulaire à droite, calé en haut sur le titre et décollé de la colonne de gauche
+  (`--space-6` de plus que la gouttière jusqu'à 1279 px, puis une colonne vide : 5 | 1 | 6) ; empilé, dans l'ordre du
+  DOM et de la tabulation : titre, chapeau, canaux, formulaire (le recruteur a l'adresse et le CV sans défiler le
+  formulaire).
 
 ### Formulaire de contact
 `ContactForm.vue`, dans `#contact`, envoyé pour de vrai à `POST /api/contact` (worker `worker/index.js`). Affiché
@@ -951,7 +958,9 @@ sa commande `mail --to`. La ligne e-mail et son bouton Copier restent : c'est le
   ceux des lignes de contact) au-dessus du champ, `--space-2` d'écart, `--space-5` entre deux champs.
   Champ sur ink-raised, bordure 1 px paper-faint (3,8:1), rayon 4 px, padding `--space-3` × `--space-4`, texte body
   papier, 44 px au moins. Survol : bordure paper-muted ; focus : anneau papier ; saisie automatique : même surface et
-  même encre (pas le fond du navigateur). Aucun texte indicatif dans les champs : le libellé suffit.
+  même encre (pas le fond du navigateur). Aucun texte indicatif dans les champs. Seule aide : sous le message, sa
+  longueur minimale (« 30 caractères au moins. », body-sm papier atténué, reliée par `aria-describedby`), que l'erreur
+  remplace. Nom : 2 caractères au moins, dont une lettre ; message : 30 caractères au moins (même règle au worker).
 - **Erreurs** : vérifiées à l'envoi, jamais pendant la frappe. Bordure status-error et, sous le champ, le problème et
   ce qu'il faut faire en body-sm status-error (« Indiquez une adresse e-mail valide, par exemple nom@entreprise.fr. »),
   relié par `aria-describedby` ; le premier champ en erreur prend le focus une fois l'erreur rendue, pour qu'elle soit
@@ -1086,9 +1095,10 @@ section ne laisse voir un autre fond), `color-scheme: dark` et la couleur de th�
 - **Don't** donner une couleur propre à un produit.
 - **Don't** montrer de capture d'écran de produit hors du cas d'étude noov.ai, de lien vers un produit en ligne ni de
   chiffre absent de PRODUCT.md.
-- **Don't** dessiner de fausses fenêtres (pastilles rouge, jaune, vert), d'emoji ou d'icône décorative. Seule exception :
+- **Don't** dessiner de fausses fenêtres (pastilles rouge, jaune, vert), d'emoji ou d'icône décorative. Exceptions :
   la barre de titre du terminal du Profil, façon Windows Terminal (onglet, réduire, agrandir, fermer), d'un trait
-  papier atténué, non cliquable.
+  papier atténué, non cliquable ; les icônes des canaux de Contact (document du CV, marques LinkedIn et GitHub), qui
+  sont les liens eux-mêmes.
 - **Don't** afficher de durée de requête, ni faire croire qu'une requête de signalétique touche un serveur réel (seule
   `POST /api/contact`, celle du formulaire, part vraiment).
 - **Don't** laisser une couleur porter seule une information.
