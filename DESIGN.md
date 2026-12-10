@@ -155,8 +155,8 @@ cages d'ascenseur traversent les étages d'une gare. Une station existe là où 
 Tout le site vit sur une seule surface encre ; la couleur n'apparaît que là où quelque chose sert ou bouge.
 
 La densité est celle d'un plan : beaucoup d'information, rangée sur une grille stricte (module de 24 px, tracés à 90°
-et coudes à 45°), lisible d'un coup d'œil par le recruteur et explorable par le décideur technique. Les démonstrations
-techniques (terminal, réponses) sont simulées dans la page et le disent ; le parcours est un `git log --graph` de 2004
+et coudes à 45°), lisible d'un coup d'œil par le recruteur et explorable par le décideur technique. Les lignes de
+requête et le terminal sont une signalétique nourrie de données réelles, pas des démonstrations ; le parcours est un `git log --graph` de 2004
 à aujourd'hui. Le système rejette le look « template IA » (dégradés, verre dépoli, lueurs), l'alternance de fonds et le
 bleu roi.
 
@@ -359,7 +359,7 @@ atténué, puis la commande en papier, sans couleur de couche ni statut. Le gaba
 | 04 | Parcours | `git log --graph` | un commit par poste de 2004 à aujourd'hui, branches des produits portés, formations |
 | 05 | Méthode | `claude /feature "section Méthode"` | circuit d'une feature : une ligne qui change de voie entre moi et les agents (pas d'ancre dans la navigation) |
 | 06 | Contact | `mail --to` | lignes de contact, ligne GitHub |
-| — | Pied de page | aucune | une ligne « démonstrations simulées dans la page, sans serveur » |
+| — | Pied de page | aucune | une ligne « © année Mathieu Bardey · Bordeaux, France » |
 
 ### Premier écran mobile (< 768 px)
 Tout tient sans défilement dans `100svh − --header-height`, vérifié à 360 × 640 :
@@ -523,15 +523,15 @@ Capsule à bordure 1 px ink-line, fond transparent : pastille `--dot-tag` en sta
 sans « · ») : la capsule épouse la plus longue.
 
 ### Terminal
-Le terminal est une surface de démonstration, pas un décor.
+Le terminal porte du contenu réel, pas un décor ni une démonstration.
 - **Forme** : encre relevée, filet 1 px, rayon 10 px, padding 16 × 24 px, texte mono.
-- **En-tête** : label « exemple simulé » à gauche, chemin à droite ; pas de pastilles de fenêtre (exception : la barre
-  façon Windows Terminal du terminal du Profil, voir Profil).
+- **En-tête** : pas de pastilles de fenêtre ni de label « exemple simulé » (exception : la barre façon Windows Terminal
+  du terminal du Profil, voir Profil).
 - **Coloration neutre** : `$` en papier atténué ; commande en papier ; sortie en papier atténué ; clés en papier atténué,
   valeurs en papier. Aucune couleur de couche dans le code ; seule la commande du Profil prend `term-command`.
 - **Curseur** : bloc papier ; clignote en `--duration-blink`, absent avec animations réduites.
 - **Contenu** : uniquement des données réelles du portfolio (poste, stack, dates, produits), jamais de chiffre inventé.
-- **Accessibilité** : `role="region"` et un nom (« Terminal, exemple simulé ») ; le texte est lisible tel quel par un
+- **Accessibilité** : `role="region"` et un nom (voir Profil) ; le texte est lisible tel quel par un
   lecteur d'écran, sans animation de frappe.
 
 ### Profil (`whoami`)
@@ -589,8 +589,8 @@ clés courtes et leurs valeurs alignées. Son contenu est réel : ce n'est pas u
   chemin en mono papier ; statut `200 OK` en status-ok, toujours avec le mot. Aucune durée affichée : une durée simulée
   serait un chiffre inventé.
 - **Réponse** : bloc JSON en mono sur encre relevée, même coloration neutre que le terminal.
-- **Mention** : « réponse simulée » en label sous le bloc, toujours visible. Les mots « simulé » n'apparaissent que sur
-  les terminaux de démonstration, les réponses et la ligne du pied de page ; jamais sur le Profil.
+- **Mention** : aucune. Le site n'a aucune démonstration : les lignes de requête sont une signalétique, jamais
+  présentées comme un appel réel, et le mot « simulé » n'apparaît nulle part.
 
 ### Bloc de code
 Pour les dépôts GitHub publics et tout extrait : même surface et même coloration neutre que le terminal, sans invite.
@@ -940,7 +940,7 @@ CLAUDE.md), ouverte depuis le bouton placé sous les fiches de la section Produi
 exploité*. Lecture de trois minutes pour le décideur technique ; mode lecture, pas vitrine.
 - **Même monde** : même encre, même en-tête (`TheHeader.vue` avec `home="./"` : le nom et les ancres ramènent à
   l'accueil ; le nom et le bouton Contact sont là dès le premier rendu, sans hero, et la rangée d'ancres sous 1024 px
-  ne répète pas Contact) et même pied de page, sans la mention des démonstrations simulées (`simulated` à faux).
+  ne répète pas Contact) et même pied de page.
 - **Ouverture** : un lien texte « Retour à la fiche noov.ai » (`./#produit-noov`, qui allume sa ligne), puis le gabarit
   des sections (`03`, « Cas d'étude », `GET /produits/noov/cas-etude 200 OK`), le titre (`h1`, headline), un chapeau
   (body, papier atténué), le produit en bref en voix machine (`période:`, `rôle:`, `plateformes:`, `statut:`, comme la
@@ -971,8 +971,9 @@ exploité*. Lecture de trois minutes pour le décideur technique ; mode lecture,
 
 ### Pied de page
 `TheFooter.vue`, après `main`, sur l'encre de la page : un filet ink-line à la largeur du contenu, puis une ligne en
-body-sm papier atténué, « © année Mathieu Bardey · Bordeaux, France · Démonstrations simulées dans la page, sans
-serveur », en ligne à séparateurs (voir Séparateur « · ») : aucun « · » n'ouvre ni ne finit une ligne.
+body-sm papier atténué, « © année Mathieu Bardey · Bordeaux, France », en ligne à séparateurs (voir Séparateur « · ») :
+aucun « · » n'ouvre ni ne finit une ligne. Aucune mention de démonstrations : le site n'en a
+pas (voir Requête API).
 
 ### Sans JavaScript
 Le site est une application Vue : sans JavaScript, `index.html` affiche un court message en body papier sur l'encre
@@ -1035,7 +1036,6 @@ section ne laisse voir un autre fond), `color-scheme: dark` et la couleur de th�
   Profil, dont l'invite du terminal porte déjà `whoami`).
 - **Do** donner aux quatre produits la même fiche, la même taille, du plus récent au plus ancien.
 - **Do** caler le plan sur le module de 24 px : lignes verticales, bandes horizontales, coudes à 45°.
-- **Do** étiqueter « exemple simulé » ou « réponse simulée » chaque démonstration et chaque réponse, jamais le Profil.
 - **Do** passer par les tokens de `src/styles/tokens.css` pour toute couleur, taille, durée, courbe et graisse.
 
 ### Don't:
@@ -1049,5 +1049,5 @@ section ne laisse voir un autre fond), `color-scheme: dark` et la couleur de th�
 - **Don't** dessiner de fausses fenêtres (pastilles rouge, jaune, vert), d'emoji ou d'icône décorative. Seule exception :
   la barre de titre du terminal du Profil, façon Windows Terminal (onglet, réduire, agrandir, fermer), d'un trait
   papier atténué, non cliquable.
-- **Don't** afficher de durée de requête, ni faire croire qu'une démonstration touche un serveur réel.
+- **Don't** afficher de durée de requête, ni faire croire qu'une requête touche un serveur réel.
 - **Don't** laisser une couleur porter seule une information.
