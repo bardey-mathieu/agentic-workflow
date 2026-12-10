@@ -8,6 +8,11 @@ Système visuel : `DESIGN.md` (géré avec la skill impeccable).
 ## Stack
 - Vue 3.5 (SFC, JavaScript, pas de TypeScript) + Vite 8 ; animations en CSS, sans bibliothèque d'animation ; polices Overpass, Overpass Mono et Instrument Sans embarquées.
 - `vite-plugin-singlefile` : le build produit un seul `dist/index.html` (JS, CSS, police intégrés) ; images dans `dist/img/`.
+  Seconde page, le cas d'étude noov.ai (`cas-etude-noov.html`, entrée `src/case-study/`) : le plugin n'accepte qu'une entrée
+  par build, `npm run build` fait donc deux passes (`vite build` puis `vite build --mode case-study`, sans vider `dist/`).
+  Ses diagrammes Archify y sont des images statiques (SVG sombres dans `public/case-studies/noov/`), jamais le diagramme
+  interactif (ni iframe, ni plein écran, ni export) ; ses captures en WebP dans `public/img/case-studies/noov/` ; fichiers listés dans
+  `src/data/caseStudy.js`. Originaux et sources de régénération : `_inbox/` (hors git).
 - Node 20.19+ ou 22.12+. `npm run dev` (5173), `npm run build`, `npm run preview` (4173).
 - Bilingue : tout texte est dans `src/i18n/fr.js` **et** `src/i18n/en.js` (même structure). Toute modification de texte se fait dans les deux.
 - Composants (`src/components/`), dans l'ordre de la page :
@@ -18,6 +23,8 @@ Système visuel : `DESIGN.md` (géré avec la skill impeccable).
   - `CareerSection.vue` : parcours en `git log --graph` ; `MethodSection.vue` : circuit d'une feature avec les agents IA (sans ancre) ; `ContactSection.vue` : lignes de contact ; `TheFooter.vue`.
   - `SectionOpener.vue` : ouverture commune des sections (station, numéro, requête).
   - Données du plan et des couches : `src/data/network.js`, `src/data/skills.js`.
+  - Cas d'étude noov.ai : `src/case-study/CaseStudyApp.vue` (page), `DiagramEmbed.vue` (diagramme en image statique) ; même
+    `TheHeader.vue` (prop `home`) et `TheFooter.vue` que l'accueil ; textes sous `caseStudy` dans `fr.js` et `en.js`.
 - Tokens (couleurs, tailles, durées) : `src/styles/tokens.css` ; styles communs : `src/styles/main.css`.
 - `useReducedMotion` : toute animation passe par lui.
 - Dépôt du site (privé), branche de production : `main`.

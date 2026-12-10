@@ -469,6 +469,8 @@ terminal à 10 px, cercles et capsules pour les stations et les badges seulement
 | `--text-display-fit` | 17vw | plafond du nom du hero : il tient sur un téléphone à 200 % de taille de texte (sans effet à 100 %) |
 | `--measure-title` | 24ch | largeur maximale d'un titre de section ou de l'accroche du hero |
 | `--terminal-max` | 48rem | largeur maximale du terminal du Profil quand il passe sous le titre |
+| `--media-max` | 60rem | cas d'étude : largeur maximale d'une galerie de captures |
+| `--shot-phone-max` | 15rem | cas d'étude : largeur maximale d'une capture de la web app (trois vignettes côte à côte) |
 
 ## Components
 
@@ -595,6 +597,9 @@ Pour les dépôts GitHub publics et tout extrait : même surface et même colora
 Défile horizontalement au-delà de 60 caractères.
 
 ### Ligne de liens GitHub
+Juste au-dessus, sous les fiches (`--space-7`), le bouton « Lire le cas d'étude noov.ai » (CTA secondaire, libellé rogné
+aux capitales) mène à `cas-etude-noov.html` ; la ligne GitHub le suit à `--space-5`.
+
 En bas de la section Produits, en body-sm papier atténué : le libellé « Code public sur GitHub, en TypeScript : »,
 puis un dépôt par ligne (liste) : son nom en lien texte (44 px de cible, jamais coupé sur son tiret, sauf plus long que la ligne à taille de texte agrandie) et ce qu'il fait,
 repris de sa description GitHub, sans parenthèses. Sous 40em, la description passe sous le nom et lui colle (remontée de
@@ -615,7 +620,9 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   `data-selected="true"`. Aucune fiche n'est sélectionnée au chargement, sauf si l'adresse vise une fiche. Un lien vers
   une fiche (`#produit-<id>` : nom d'un produit du Parcours, requête sous le plan, adresse partagée) choisit sa ligne,
   sans bascule : fiche et ligne allumées ont une seule source.
-- **Interdit** : capture d'écran, lien vers un produit en ligne, chiffre absent de PRODUCT.md.
+- **Cas d'étude** : aucune fiche ne porte de lien vers lui ; il est sous les fiches (voir Ligne de liens GitHub). La
+  fiche noov.ai garde la même anatomie et la même taille que les trois autres, sans capture sur l'accueil.
+- **Interdit** : capture d'écran (elles sont dans le cas d'étude), lien vers un produit en ligne, chiffre absent de PRODUCT.md.
 
 ### Station (nœud d'architecture)
 - **Simple** : cercle de 12 px, fond encre, trait de 3 px. Au repos : trait papier effacé, libellé label papier atténué.
@@ -918,6 +925,41 @@ hors de ces lignes.
   lignes à droite, calées en haut sur le titre, `--space-7` sous l'ouverture : 6/6 jusqu'à 1279 px (le titre tient en
   deux lignes), puis la grille 5/7 du Profil.
 
+### Cas d'étude (noov.ai)
+Seconde page du site, `cas-etude-noov.html` (entrée `src/case-study/`, construite par une seconde passe de Vite : voir
+CLAUDE.md), ouverte depuis le bouton placé sous les fiches de la section Produits. Elle répond à une question : *comment ce produit était construit et
+exploité*. Lecture de trois minutes pour le décideur technique ; mode lecture, pas vitrine.
+- **Même monde** : même encre, même en-tête (`TheHeader.vue` avec `home="./"` : le nom et les ancres ramènent à
+  l'accueil ; le nom et le bouton Contact sont là dès le premier rendu, sans hero, et la rangée d'ancres sous 1024 px
+  ne répète pas Contact) et même pied de page, sans la mention des démonstrations simulées (`simulated` à faux).
+- **Ouverture** : un lien texte « Retour à la fiche noov.ai » (`./#produit-noov`, qui allume sa ligne), puis le gabarit
+  des sections (`03`, « Cas d'étude », `GET /produits/noov/cas-etude 200 OK`), le titre (`h1`, headline), un chapeau
+  (body, papier atténué), le produit en bref en voix machine (`période:`, `rôle:`, `plateformes:`, `statut:`, comme la
+  fiche produit) et un sommaire de liens texte vers les six parties.
+- **La ligne** : les six parties (contexte, architecture, défi 1, défi 2, ce que je referais autrement, galerie) sont
+  les arrêts d'une ligne verticale dans la gouttière gauche, comme le Parcours et la Méthode : tracé `--stroke-line`
+  papier effacé, arrêt `--station` centré sur la première ligne du titre de la partie (`h2`, title), relevé d'un
+  dixième de corps vers le centre des capitales. Ni sur-titre ni
+  numéro de partie : le titre est une affirmation. Dessin `aria-hidden`, aucune animation.
+- **Texte** : body à `--measure` ; les points d'un défi en body-sm avec le tiret dessiné des fiches, leur tête en
+  semi-gras ; le cas réel (création de comptes en masse, sans date) dans le seul panneau de la page (encre relevée, filet, `--radius-md`,
+  titre en ui).
+- **Diagramme** (`DiagramEmbed.vue`) : une image statique, le SVG sombre exporté d'Archify (le site n'a qu'un thème),
+  sur toute la colonne, dans un cadre filet ink-line, `--radius-md`, proportions réservées, `loading="lazy"`. Il peint
+  son propre fond, un cran plus sombre et plus froid que l'encre : écart accepté. Dessous, sa légende (body-sm papier
+  atténué ; en anglais, « Diagram in French. » en papier). Ni diagramme interactif, ni plein écran, ni export : rien
+  ne se clique.
+- **Galerie** : trois groupes (Site et blog, Web app, Back-office), titre en ui ; captures WebP avec `width`/`height`,
+  `loading="lazy"`, texte alternatif FR et EN, filet ink-line et `--radius-sm`, sans ombre ni fausse fenêtre ; légende
+  en body-sm papier atténué. Chaque capture est une vignette liée à sa plus grande variante. Site : deux colonnes dès
+  48em, jusqu'à `--media-max`. Web app : trois écrans de téléphone côte à côte à toutes les largeurs, jusqu'à
+  `--shot-phone-max` chacun. Back-office : le contenu central seul (ni barre latérale ni en-tête), une capture par rangée, deux côte à côte dès
+  48em, en `srcset` 800 / 1156.
+  La galerie reste une annexe : elle ne prend pas plus de place que le récit.
+- **Fin** : « Me contacter » (CTA principal, `./#contact`) et « Retour au plan des produits » (CTA secondaire), l'un
+  sous l'autre en pleine largeur sous 30em.
+- **Poids** : moins de 1 Mo transférés, page entière parcourue (test Playwright).
+
 ### Pied de page
 `TheFooter.vue`, après `main`, sur l'encre de la page : un filet ink-line à la largeur du contenu, puis une ligne en
 body-sm papier atténué, « © année Mathieu Bardey · Bordeaux, France · Démonstrations simulées dans la page, sans
@@ -993,7 +1035,8 @@ section ne laisse voir un autre fond), `color-scheme: dark` et la couleur de th�
 - **Don't** utiliser de courbe à rebond ni animer `left`, `top`, `width`, `height` ou `stroke-width`.
 - **Don't** afficher de texte sous 13 px ni de taille de texte en `px`.
 - **Don't** donner une couleur propre à un produit.
-- **Don't** montrer de capture d'écran de produit, de lien vers un produit en ligne ni de chiffre absent de PRODUCT.md.
+- **Don't** montrer de capture d'écran de produit hors du cas d'étude noov.ai, de lien vers un produit en ligne ni de
+  chiffre absent de PRODUCT.md.
 - **Don't** dessiner de fausses fenêtres (pastilles rouge, jaune, vert), d'emoji ou d'icône décorative. Seule exception :
   la barre de titre du terminal du Profil, façon Windows Terminal (onglet, réduire, agrandir, fermer), d'un trait
   papier atténué, non cliquable.
