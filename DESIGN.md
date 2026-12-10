@@ -430,7 +430,7 @@ terminal à 10 px, cercles et capsules pour les stations et les badges seulement
 | `--station` | 12 px | station simple : cercle, trait 3 px |
 | `--station-interchange` | 18 px | correspondance : capsule |
 | `--stroke-line` | 3 px | ligne au repos |
-| `--stroke-line-active` | 5 px | ligne sélectionnée (second tracé en fondu) |
+| `--stroke-line-active` | 5 px | ligne sélectionnée (second tracé) |
 | `--stroke-active` | 2 px | soulignement d'ancre active, filet de sélection |
 | `--underline-offset` | 0.2em | décalage du soulignement d'un lien texte |
 | `--line-elbow` | 12 px | rayon des coudes à 45° |
@@ -617,7 +617,12 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
 - **Logo** : aucun (décision de Mathieu) : celui de Chichou n'a pas de couche alpha et ceux de Spreedl et HugAvenue
   répètent le nom déjà en title ; sans logo, les quatre fiches gardent exactement la même anatomie.
 - **Sélection** : la ligne du produit s'allume sur le plan ; la fiche gagne un filet supérieur de 3 px en papier et
-  `data-selected="true"`. Aucune fiche n'est sélectionnée au chargement, sauf si l'adresse vise une fiche. Un lien vers
+  `data-selected="true"`. Le filet se trace de gauche à droite (`--duration-base`) quand la fiche
+  choisie arrive à l'écran (`data-arrived`, une fois par choix, pas à chaque passage) : au plus tard de la fin du
+  tracé de la ligne (`--duration-slow` après le choix) et de son arrivée plus `--duration-base` (délai posé par le
+  script, `--rule-delay`). Il ne couvre que le haut de la
+  fiche (hauteur `--radius-md`), jamais son texte ; il s'efface d'un
+  fondu `--duration-quick`. Animations réduites : fondu seul. Aucune fiche n'est sélectionnée au chargement, sauf si l'adresse vise une fiche. Un lien vers
   une fiche (`#produit-<id>` : nom d'un produit du Parcours, requête sous le plan, adresse partagée) choisit sa ligne,
   sans bascule : fiche et ligne allumées ont une seule source.
 - **Cas d'étude** : aucune fiche ne porte de lien vers lui ; il est sous les fiches (voir Ligne de liens GitHub). La
@@ -663,8 +668,12 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   `src/data/network.js`.
 - **Au repos** : lignes en papier effacé (3 px), stations au repos, aucun produit sélectionné.
 - **Sélection d'un produit** : par quatre boutons de ligne (nom du produit, `aria-pressed`) au-dessus du plan. Sa ligne
-  s'allume par un second tracé de 5 px en papier qui apparaît en fondu d'opacité ; ses stations prennent leur couleur de
-  couche ; les autres lignes restent effacées. Dans une correspondance, seule la station de la ligne choisie s'allume :
+  s'allume par un second tracé de 5 px en papier ; les autres lignes restent effacées. Le tracé descend du haut de la
+  bande UI à la station PAY en `--duration-slow`, à vitesse constante, bande après bande (`--b`, durée d'une bande
+  calculée sur leur nombre) ; sous 40em, la tige entre la lettre et la bande UI s'allume d'un fondu. Chaque station
+  prend sa couleur de couche quand le tracé atteint le milieu de sa bande, et la requête en transit ne part qu'à la fin
+  du tracé. Le retour au repos est un fondu `--duration-quick`, sans délai. Animations réduites : le tracé et les
+  couleurs arrivent en fondu, sans délai. Dans une correspondance, seule la station de la ligne choisie s'allume :
   une station simple (`--station`, 12 px, trait 3 px de la couleur de la couche) apparaît en fondu, centrée sur sa voie
   dans le bout de la capsule ; la capsule et l'autre ligne restent au repos. Le diamètre des stations allumées reste
   ainsi le même tout le long de la ligne. Un second appui rend le plan au repos. La fiche produit et la requête
@@ -987,7 +996,7 @@ par `node scripts/og-image/render.mjs`.
 - **Français seulement**, comme les balises de partage : l'URL est la même dans les deux langues.
 
 ### Mouvement
-- **Durées** : instant 100 ms (couleur), quick 180 ms (état), base 280 ms (panneau), slow 600 ms (recentrage du plan),
+- **Durées** : instant 100 ms (couleur), quick 180 ms (état), base 280 ms (panneau), slow 600 ms (recentrage du plan, tracé de la ligne choisie),
   travel 2,4 s (segment parcouru), blink 1 s (curseur), hold 8 s (état « Copié »), cycle 4,2 s (titre cinétique), rest 5 s (vue d'ensemble du graphe entre deux tours), camera
   1,8 s et camera-intro 2,4 s (caméra du graphe du hero), tilt 900 ms (inclinaison vers la souris), drift 22 s
   (respiration de la scène).
