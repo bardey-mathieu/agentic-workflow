@@ -361,7 +361,7 @@ atténué, puis la commande en papier, sans couleur de couche ni statut. Le gaba
 | 01 | Accueil | aucune | nom, rôle, stack, CTA ; titre cinétique et graphe des compétences |
 | 02 | Profil | aucune (l'invite du terminal porte `whoami`) | terminal façon neofetch : remplace « À propos » et la bande de chiffres (voir Profil) |
 | 03 | Produits | `GET /produits` | plan du réseau, quatre boutons de ligne, quatre fiches produit |
-| 04 | Parcours | `git log --graph` | un commit par poste de 2004 à aujourd'hui, branches des produits portés, formations |
+| 04 | Parcours | `git log --graph` | frise des emplois et des produits à l'échelle des années, puis un commit par poste de 2004 à aujourd'hui, formations |
 | 05 | Méthode | `claude /feature "section Méthode"` | circuit d'une feature : une ligne qui change de voie entre moi et les agents (pas d'ancre dans la navigation) |
 | 06 | Contact | `POST /api/contact` (`mail --to` sans formulaire) | formulaire de contact, ligne e-mail, canaux en icônes (CV, LinkedIn, GitHub) |
 | — | Pied de page | aucune | une ligne « © année Mathieu Bardey · Bordeaux, France » |
@@ -869,13 +869,30 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
 
 ### Frise du parcours
 Section `#parcours`, « Parcours » dans la navigation, entre Produits et Méthode : ouverture (`04`, `$ git log
---graph`), titre-affirmation, une phrase d'introduction (body, papier atténué), puis le graphe et les formations.
+--graph`), titre-affirmation, une phrase d'introduction (body, papier atténué), puis la frise, le graphe des postes et les formations.
 Aucune animation.
-- **Graphe** : un `git log --graph` vertical, du plus récent au plus ancien, sur deux voies d'un module (24 px) dans la
-  gouttière gauche du texte. Le rail (3 px, papier effacé) est dans l'axe de la station d'ouverture et court du
-  premier commit au dernier ; un commit (cercle `--station`, fond encre, trait papier effacé) par poste, centré sur la
-  ligne de sa date. Le dernier poste a son commit en papier. Le dessin est `aria-hidden` : la liste des postes porte
-  tout le texte.
+- **Frise** (décision de Mathieu : à l'échelle des années, pas de voies ni de fourches) : sous l'introduction, une
+  frise des emplois puis des produits, du plus ancien au plus récent, une rangée chacun (groupe lu « Emplois et
+  produits, à l'échelle des années », deux listes nommées, titres en label capitales papier atténué). Chaque rangée :
+  un libellé, puis sur l'échelle une barre (`--stroke-line`) de l'année de début à l'année de fin, un arrêt
+  (`--station`, fond encre) à chaque bout ; un arrêt ne dépasse jamais le tiers de sa barre (noov.ai, un an, reste une
+  barre sur téléphone, même à texte agrandi). Emplois en papier effacé (le rail), produits en papier (la preuve). Libellé
+  d'un emploi : nom court (`career.roles[].short`, sinon l'entreprise, sinon l'intitulé) en Overpass semibold body-sm
+  et période en mono ; d'un produit : lettre de ligne du plan (N, S, H, C, pastille `--line-letter`), nom (ui) en lien
+  texte vers sa fiche (`#produit-<id>`, cible de 44 px de haut, lu « noov.ai (fiche produit) ») et période en mono.
+  Nom, période et lettre d'un produit viennent de `products.items` (source unique). Des **repères** (filet
+  `--stroke-hair` ink-line) aux changements de poste traversent toutes les rangées : on lit dans quel emploi chaque
+  produit a démarré et pris fin (Spreedl chez Intelligence Informatique Service, HugAvenue chez AGC). Leurs années
+  dessous, en mono label ; une année du milieu à moins de 4 ans d'une voisine ne s'affiche que sur une frise large
+  (conteneur de 56em), à moins de 6 ans pas sur une frise étroite en em (conteneur de moins de 16em : texte agrandi
+  sur téléphone). Étroit (conteneur de moins de 40em) : le libellé au-dessus de sa barre, sur l'encre et sur toute la
+  largeur (les repères ne se voient qu'entre les barres) ; large : libellés à gauche, échelle à droite (1/3 – 2/3,
+  1/4 – 3/4 dès 64em), chaque libellé empilé, le nom puis la période dessous, alignée sur le nom. Une grille CSS,
+  une colonne par année : aucune mesure, aucune animation. Barres, repères, années et lettres sont `aria-hidden`.
+- **Graphe des postes** : ensuite, un `git log --graph` vertical, du plus récent au plus ancien, dans la gouttière
+  gauche du texte : le rail des emplois (3 px, papier effacé) dans l'axe de la station d'ouverture, un commit (cercle
+  `--station`, fond encre, trait papier effacé) par poste, centré sur la ligne de sa date ; le dernier poste a son
+  commit en papier. Le rail est `aria-hidden`.
 - **Poste**, à l'écran : date en mono papier atténué ; le rôle réel en voix machine, comme sur la fiche produit
   (`rôle: lead dev et seul responsable technique`, clé en papier atténué, valeur en papier, repliée sous elle-même) ;
   puis l'intitulé du contrat (Overpass semibold body-sm) et l'entreprise sur une ligne à séparateurs, en papier
@@ -885,20 +902,11 @@ Aucune animation.
   L'intitulé est précédé, pour le lecteur d'écran seulement, de « Intitulé du contrat : » ; l'entreprise, déjà lue
   dans le titre, y est masquée (`aria-hidden`). Le premier poste, sans rôle, garde son intitulé en `h3`. Dans le DOM,
   le rôle vient d'abord ; l'ordre visuel est rétabli en CSS. Sous 30em, le rôle suit sa clé sans retrait.
-- **Branche des produits portés** (décision de Mathieu) : une fourche à 45° part du commit du poste vers la seconde
-  voie, qui longe le poste ; sous le texte, un commit par produit, puis un retour à 45° au rail avant le poste suivant
-  (`*`, `|\`, `| *`, `|/`). Le commit d'un produit est
-  sa **lettre de ligne** du plan (N, S, H, C, pastille `--line-letter`) ; à côté, son nom (ui) en lien texte vers sa
-  fiche (`#produit-<id>`, cible de 44 px de haut, nom lu « noov.ai (fiche produit) ») et sa période en mono papier
-  atténué. Nom, période et lettre viennent de `products.items` (source unique) ; chaque poste liste ses produits par
-  id (`career.roles[].lines`). Chaque produit apparaît une fois, sous le poste où il a le plus vécu : noov.ai et
-  Spreedl (2021 – 2026), HugAvenue (2014 – 2021), Chichou (2006 – 2014) ; le texte du poste dit le reste (lancement
-  de Spreedl en 2019, HugAvenue à partir de 2011). Le premier poste (2004 – 2006) n'a pas de branche.
 - **Formation et langues** : hors du graphe, après un filet ink-line ; libellé en label capitales (`h3`), puis une
   liste (une colonne, trois dès 64em ; jamais deux, la troisième serait seule) : intitulé en ui papier, détail en
   body-sm papier atténué.
 - **Mise en page** : empilée sous 64em ; à partir de 64em, chaque poste en deux colonnes 5/7 (date, rôle, intitulé et
-  entreprise à gauche, texte à droite), la branche dessous sur toute la largeur.
+  entreprise à gauche, texte à droite).
 
 ### Circuit d'une feature (Méthode)
 Section `#methode`, entre Parcours et Contact, **sans ancre dans la navigation** (les quatre ancres tiennent tout juste à
