@@ -23,7 +23,7 @@ Système visuel : `DESIGN.md` (géré avec la skill impeccable).
   - `HeroSection.vue` : nom, rôle, stack, CTA ; `SkillGraph.vue` : titre cinétique « Je construis … » et graphe des compétences par domaine (liste sous 48em).
   - `ProfileSection.vue` : terminal façon neofetch (`whoami`).
   - `ProductsSection.vue` : plan du réseau (5 bandes de couche × 4 lignes de produit, capsules de correspondance) et fiches produit.
-  - `CareerSection.vue` : parcours en `git log --graph` ; `MethodSection.vue` : circuit d'une feature avec les agents IA (sans ancre) ; `ContactSection.vue` : formulaire (`ContactForm.vue`) et lignes de contact ; `TheFooter.vue`.
+  - `CareerSection.vue` : parcours en `git log --graph` ; `MethodSection.vue` : circuit d'une feature avec les agents IA (sans ancre) ; `ContactSection.vue` : formulaire (`ContactForm.vue`), ligne e-mail, puis CV, LinkedIn et GitHub en boutons-icônes ; `TheFooter.vue`.
   - `SectionOpener.vue` : ouverture commune des sections (station, numéro, requête).
   - Données du plan et des couches : `src/data/network.js`, `src/data/skills.js`.
   - Cas d'étude noov.ai : `src/case-study/CaseStudyApp.vue` (page), `DiagramEmbed.vue` (diagramme en image statique) ; même
