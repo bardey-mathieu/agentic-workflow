@@ -361,7 +361,7 @@ atténué, puis la commande en papier, sans couleur de couche ni statut. Le gaba
 | 01 | Accueil | aucune | nom, rôle, stack, CTA ; titre cinétique et graphe des compétences |
 | 02 | Profil | aucune (l'invite du terminal porte `whoami`) | terminal façon neofetch : remplace « À propos » et la bande de chiffres (voir Profil) |
 | 03 | Produits | `GET /produits` | plan du réseau, quatre boutons de ligne, quatre fiches produit |
-| 04 | Parcours | `git log --graph` | frise des emplois et des produits à l'échelle des années, puis un commit par poste de 2004 à aujourd'hui, formations |
+| 04 | Parcours | `git log --graph` | nœud actif « Dès maintenant », puis un commit par poste de 2004 à 2026, formations |
 | 05 | Méthode | `claude /feature "section Méthode"` | circuit d'une feature : une ligne qui change de voie entre moi et les agents (pas d'ancre dans la navigation) |
 | 06 | Contact | `POST /api/contact` (`mail --to` sans formulaire) | formulaire de contact, ligne e-mail, canaux en icônes (CV, LinkedIn, GitHub) |
 | — | Pied de page | aucune | une ligne « © année Mathieu Bardey · Bordeaux, France » |
@@ -867,32 +867,25 @@ Chichou. Tous sont arrêtés ; aucun n'est présenté comme en ligne.
   respiration. La caméra regarde le domaine du titre ; le focus clavier sur un moyeu la pose d'un coup sur son domaine,
   un clic aussi, zoomé et lisible, et ouvre sa légende : une coupe, pas un mouvement.
 
-### Frise du parcours
+### Graphe du parcours
 Section `#parcours`, « Parcours » dans la navigation, entre Produits et Méthode : ouverture (`04`, `$ git log
---graph`), titre-affirmation, une phrase d'introduction (body, papier atténué), puis la frise, le graphe des postes et les formations.
-Aucune animation.
-- **Frise** (décision de Mathieu : à l'échelle des années, pas de voies ni de fourches) : sous l'introduction, une
-  frise des emplois puis des produits, du plus ancien au plus récent, une rangée chacun (groupe lu « Emplois et
-  produits, à l'échelle des années », deux listes nommées, titres en label capitales papier atténué). Chaque rangée :
-  un libellé, puis sur l'échelle une barre (`--stroke-line`) de l'année de début à l'année de fin, un arrêt
-  (`--station`, fond encre) à chaque bout ; un arrêt ne dépasse jamais le tiers de sa barre (noov.ai, un an, reste une
-  barre sur téléphone, même à texte agrandi). Emplois en papier effacé (le rail), produits en papier (la preuve). Libellé
-  d'un emploi : nom court (`career.roles[].short`, sinon l'entreprise, sinon l'intitulé) en Overpass semibold body-sm
-  et période en mono ; d'un produit : lettre de ligne du plan (N, S, H, C, pastille `--line-letter`), nom (ui) en lien
-  texte vers sa fiche (`#produit-<id>`, cible de 44 px de haut, lu « noov.ai (fiche produit) ») et période en mono.
-  Nom, période et lettre d'un produit viennent de `products.items` (source unique). Des **repères** (filet
-  `--stroke-hair` ink-line) aux changements de poste traversent toutes les rangées : on lit dans quel emploi chaque
-  produit a démarré et pris fin (Spreedl chez Intelligence Informatique Service, HugAvenue chez AGC). Leurs années
-  dessous, en mono label ; une année du milieu à moins de 4 ans d'une voisine ne s'affiche que sur une frise large
-  (conteneur de 56em), à moins de 6 ans pas sur une frise étroite en em (conteneur de moins de 16em : texte agrandi
-  sur téléphone). Étroit (conteneur de moins de 40em) : le libellé au-dessus de sa barre, sur l'encre et sur toute la
-  largeur (les repères ne se voient qu'entre les barres) ; large : libellés à gauche, échelle à droite (1/3 – 2/3,
-  1/4 – 3/4 dès 64em), chaque libellé empilé, le nom puis la période dessous, alignée sur le nom. Une grille CSS,
-  une colonne par année : aucune mesure, aucune animation. Barres, repères, années et lettres sont `aria-hidden`.
-- **Graphe des postes** : ensuite, un `git log --graph` vertical, du plus récent au plus ancien, dans la gouttière
+--graph`), titre-affirmation, une phrase d'introduction (body, papier atténué), puis le graphe des postes et les
+formations. Aucune animation. Pas de frise à l'échelle des années (décision de Mathieu : les périodes des produits sont
+déjà sur leurs fiches).
+- **Graphe des postes** : un `git log --graph` vertical, du plus récent au plus ancien, dans la gouttière
   gauche du texte : le rail des emplois (3 px, papier effacé) dans l'axe de la station d'ouverture, un commit (cercle
   `--station`, fond encre, trait papier effacé) par poste, centré sur la ligne de sa date ; le dernier poste a son
   commit en papier. Le rail est `aria-hidden`.
+- **Nœud « Dès maintenant »** (décision de Mathieu) : en tête du graphe, avant le dernier poste, le prochain poste, pas
+  encore commité. Commit actif : anneau papier (`--stroke-line`) autour d'un cœur status-ok, jamais sans le mot ; son
+  rail, jusqu'au dernier poste, en pointillés papier effacé (traits `--space-2`, pas `--space-4`) : seul rail
+  discontinu du site. À l'écran : « Dès maintenant » en mono status-ok, l'invitation (« Prêt à faire équipe avec
+  vous. », `h3`, Overpass semibold ui, papier), le rôle visé en voix machine (`rôle: lead dev ou dev senior
+  full-stack`), puis le texte (body-sm papier : « Un produit à développer, une équipe à renforcer… ? » ; contrat et
+  lieu restent au hero et à Contact, sans redite) et un lien texte « Écrivez-moi » (Overpass semibold ui, cible de
+  44 px, lu « Écrivez-moi (section Contact) ») vers `#contact`. Pointillés calés en bas : un vide précède toujours le
+  commit du dernier poste, qui garde son anneau papier (dernier commit) ; le cœur status-ok distingue le nœud actif.
+  Même mise en page que les postes. Aucune animation.
 - **Poste**, à l'écran : date en mono papier atténué ; le rôle réel en voix machine, comme sur la fiche produit
   (`rôle: lead dev et seul responsable technique`, clé en papier atténué, valeur en papier, repliée sous elle-même) ;
   puis l'intitulé du contrat (Overpass semibold body-sm) et l'entreprise sur une ligne à séparateurs, en papier
@@ -993,8 +986,8 @@ sa commande `mail --to`. La ligne e-mail et son bouton Copier restent : c'est le
   Puis une phrase en body papier. Succès : « **Message envoyé.** Je vous réponds à camille@… » (l'adresse saisie, pour
   qu'une faute de frappe se voie), champs vidés. Échec : la cause (antispam, connexion, serveur) et l'adresse e-mail
   en lien `mailto:` ; les champs restent remplis.
-- **Données** : sous le bouton, en body-sm papier atténué, à quoi servent les données, que rien n'est conservé sur le
-  site, et le service antispam (Cloudflare Turnstile).
+- **Données** : sous le bouton, en body-sm papier atténué, à quoi servent les données et que rien n'est conservé sur
+  le site. Le service antispam n'y est pas nommé (décision de Mathieu).
 - **Anti-spam** : Turnstile en mode discret (`interaction-only`, thème sombre), chargé quand le formulaire approche de
   l'écran ou au premier focus ; son conteneur ne prend de place que s'il pose une question, et l'attente du jeton se
   suspend pendant ce temps. Un champ piège réduit à un pixel masqué (`sr-only`), hors tabulation, `aria-hidden`, au nom
